@@ -1,0 +1,7 @@
+---
+import type { Town } from '../../types/travel';
+import { townPhotos } from '../../data/photos';
+const { town } = Astro.props as { town: Town };
+const photos = townPhotos[town.name] ?? [];
+---
+{town.monuments?.length ? <section id="monumentos" class="monument-section"><header><p class="eyebrow">Guía cultural</p><h2>Monumentos y lugares de interés</h2></header><div class="monument-grid">{town.monuments.map((monument, index) => { const photo = photos[index % Math.max(photos.length, 1)]; return <article><h3>{monument.name} <span class={`priority p${monument.priority}`}>{monument.priority}</span></h3>{photo && <img src={photo.src} alt={photo.alt} loading="lazy" width="1200" height="675"/>}<p>{monument.description}</p><p class="monument-tip">Observa los detalles de fachada, materiales y relación con la calle antes de continuar.</p><a target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${monument.name}, ${town.name}, ${town.country ?? ''}`)}`}>Abrir en Google Maps</a></article> })}</div></section> : null}

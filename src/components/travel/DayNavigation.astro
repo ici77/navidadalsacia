@@ -1,0 +1,4 @@
+---
+import type {TripDay} from '../../types/travel'; const {days,index}=Astro.props as {days:TripDay[];index:number}; const previous=days[index-1],next=days[index+1];
+---
+<nav class="day-nav" aria-label="Navegación entre jornadas"><div>{previous?<a href={`/itinerario/${Number(previous.day)}-diciembre/`}>Anterior · {previous.date} · {previous.title}</a>:<a href="/">Calendario principal</a>}</div><p>Jornada {index+1} de {days.length}</p><div>{next?<a href={`/itinerario/${Number(next.day)}-diciembre/`}>Siguiente · {next.date} · {next.title}</a>:<a href="/preparativos/">Preparativos</a>}</div></nav>

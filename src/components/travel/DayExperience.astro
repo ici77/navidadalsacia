@@ -1,0 +1,6 @@
+---
+import type { Photo, TripDay } from '../../types/travel';
+const { day, cover } = Astro.props as { day: TripDay; cover: Photo };
+const choir = day.activities.find((activity) => activity.title.includes('Villancicos'));
+---
+{day.experience && <section id="experiencia" class="experience-feature experience-feature--detail"><img src={cover.src} alt={cover.alt}/><div><p class="eyebrow">Experiencia protagonista · prioridad 1</p><h2>{day.experience}</h2>{choir && <p class="experience-time"><strong>Miércoles 9 de diciembre · {choir.time}</strong><br/>{choir.place}</p>}<p>Una tradición de más de treinta años: coros infantiles navegan en barcas iluminadas por los canales de la Lauch. Llegad sobre las 16:30 para encontrar una buena posición.</p><a href="https://colmar.fr/actualites/noel-pratique" target="_blank" rel="noreferrer">Consultar programa oficial de Colmar</a></div></section>}

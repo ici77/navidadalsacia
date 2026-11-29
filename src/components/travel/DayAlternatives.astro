@@ -1,0 +1,4 @@
+---
+import type {TripDay} from '../../types/travel'; const {day}=Astro.props as {day:TripDay};
+---
+<section id="alternativas" class="day-section alternatives"><p class="eyebrow">Plan B</p><h2>Alternativas por meteorología o retrasos</h2><h3>Mal tiempo</h3><p>{day.weatherPlan}</p><h3>Si vamos con retraso</h3><p>{day.trimPlan}</p></section>

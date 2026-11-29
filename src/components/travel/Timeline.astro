@@ -1,2 +1,2 @@
---- const {activities}=Astro.props; ---
-<ol class="timeline">{activities.map((a:any)=><li class={`activity ${a.status}`}><time>{a.time}</time><div><span class="status">{a.status}</span><h3>{a.title}</h3><p>{a.place} · {a.duration}</p>{a.note&&<small>{a.note}</small>}</div></li>)}</ol>
+--- import type {Activity} from '../../types/travel'; const {activities}=Astro.props as {activities:Activity[]}; ---
+<ol class="timeline">{activities.map(a=><li class={`activity ${a.status}`}><time>{a.time}</time><div><span class="status">{a.status}</span>{a.priority&&<span class={`priority p${a.priority}`}>{a.priority}</span>}<h3>{a.title}</h3><p>{a.place} · {a.duration}</p>{a.note&&<small>{a.note}</small>}</div></li>)}</ol>

@@ -1,0 +1,4 @@
+---
+import type { GastronomyDayRecommendation } from '../../data/gastronomy'; const {recommendation}=Astro.props as {recommendation:GastronomyDayRecommendation};
+---
+<article class="gastronomy-day"><p>{recommendation.day}</p><h3>{recommendation.title}</h3><p>{recommendation.text}</p><a href={recommendation.href}>Ver itinerario</a></article>

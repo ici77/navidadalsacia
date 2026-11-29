@@ -1,0 +1,4 @@
+---
+import {reservations} from '../../data/reservations'; import type {TripDay} from '../../types/travel'; const {day}=Astro.props as {day:TripDay}; const items=reservations.filter(item=>item.day===day.day);
+---
+<section id="reservas" class="day-section">{items.length>0?<><p class="eyebrow">Reservas</p><h2>Relacionado con esta jornada</h2><ul>{items.map(item=><li><a href={`/reservas/#${item.id}`}>{item.item}</a> · {item.status}</li>)}</ul></>:<p class="pending-note">No hay reservas específicas vinculadas a esta jornada.</p>}</section>

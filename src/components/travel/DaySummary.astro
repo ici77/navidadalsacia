@@ -1,0 +1,4 @@
+---
+import type {TripDay} from '../../types/travel'; const {day}=Astro.props as {day:TripDay};
+---
+<aside class="practical"><p class="eyebrow">Resumen práctico</p><h2>Alojamiento</h2><p>{day.accommodation}</p><p><strong>Prioridades:</strong> <span class="priority p1">1</span> imprescindible · <span class="priority p2">2</span> recomendable · <span class="priority p3">3</span> opcional</p></aside>

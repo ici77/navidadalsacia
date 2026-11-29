@@ -1,0 +1,4 @@
+---
+import type {Town} from '../../types/travel'; import PhotoGallery from './PhotoGallery.astro'; import {townPhotos} from '../../data/photos'; const {town}=Astro.props as {town:Town}; const country=town.country??(town.name==='Gengenbach'?'Alemania':'Francia');
+---
+<article class="town-card"><p class="eyebrow">{country}</p><h3>{town.name}</h3><p>{town.description}</p>{townPhotos[town.name]&&<PhotoGallery photos={townPhotos[town.name]}/>}<h4>Lugares de interés</h4><ul>{town.highlights.map(highlight=><li>{highlight}</li>)}</ul>{town.walk&&<ol>{town.walk.map(stop=><li>{stop}</li>)}</ol>}<a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${town.name}, ${country}`)}`} target="_blank" rel="noreferrer">Abrir en Google Maps</a></article>

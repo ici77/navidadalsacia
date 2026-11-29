@@ -1,0 +1,4 @@
+---
+import type {Parking} from '../../types/travel'; const {parking}=Astro.props as {parking:Parking};
+---
+<article><h3>{parking.town} · {parking.name}</h3>{parking.address&&<p>{parking.address}</p>}<p><strong>{parking.price}</strong>{parking.transport&&` · ${parking.transport}`}</p><p>{parking.notes}</p>{parking.alternative&&<small>Alternativa: {parking.alternative}</small>}<a class="button" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(parking.mapQuery)}`}>Cómo llegar al aparcamiento</a></article>
