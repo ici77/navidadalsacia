@@ -1,17 +1,217 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FoodCard from '../components/gastronomy/FoodCard.astro';
-import { gastronomy } from '../data/gastronomy';
+import { gastronomy, restaurantPlans } from '../data/gastronomy';
 
-type Place = [string, string, string, string, string];
+type Place = [string, string, string, string, string, string?, string?];
 type GastronomyDay = [string, string, Place[]];
 
 const days: GastronomyDay[] = [
 ['09','Miércoles 9 · Colmar',[['L’Artémise','Salón de té artesanal para chocolate caliente, Mont Blanc y repostería. Especialmente recomendable como pausa dulce.','Chocolate caliente y pastelería','7–12 €','https://www.lartemise-colmar.fr/'],['Jacques Bockel','Chocolatería alsaciana: bombones y figuritas navideñas. Revisar el puesto de mercado de 2026.','Chocolate artesanal','Pendiente','https://www.chocolats.alsace/'],['Flamm’Anna','Junto al Quai de la Poissonnerie; primera opción tras los villancicos por sus tartes flambées.','Tartes flambées','12–18 € · 4,4/5','https://www.google.com/maps/search/?api=1&query=Flamm%27Anna+Colmar'],['Schwendi Bier und Wistub','En Place de l’Ancienne Douane, ambiente tradicional navideño y cervezas.','Cocina alsaciana','20–30 € · 4,0/5','https://www.google.com/maps/search/?api=1&query=Schwendi+Bier+Wistub+Colmar'],['Wistub Brenner','Restaurante especial próximo a Petite Venise; reservar con antelación.','Choucroute, coq au Riesling, bibalakas','Principal 33,90 €; menú 41,90–49,90 € · 4,3/5','https://www.google.com/maps/search/?api=1&query=Wistub+Brenner+Colmar'],['Marché Gourmand','Alternativa flexible para degustar especialidades sin reserva.','Puestos gastronómicos navideños','Pendiente','https://www.google.com/maps/search/?api=1&query=March%C3%A9+Gourmand+Colmar']]],
-['10','Jueves 10 · Pueblos de Alsacia',[['L’Atelier de Béné · Eguisheim','Primera opción de almuerzo casero con productos locales.','Tartes flambées','15–25 €','https://www.google.com/maps/search/?api=1&query=L%27Atelier+de+B%C3%A9n%C3%A9+Eguisheim'],['Les Épicuriens du Rempart · Eguisheim','Alternativa económica e informal para una pausa rápida.','Quiches, crêpes, gofres, croque-monsieur','4,50–19,50 €','https://www.google.com/maps/search/?api=1&query=Les+Epicuriens+du+Rempart+Eguisheim'],['Caveau d’Eguisheim','Opción tradicional en la plaza del castillo, con ambiente vitivinícola.','Platos alsacianos y vinos','25–35 € · 4,4/5','https://www.google.com/maps/search/?api=1&query=Caveau+d%27Eguisheim'],['Le Caveau des Rois · Riquewihr','Antigua cava rústica: mejor para degustación o merienda si ya se ha almorzado.','Cocina tradicional','20–35 €','https://www.google.com/maps/search/?api=1&query=Le+Caveau+des+Rois+Riquewihr'],['Mercados de Turckheim','Puestos cercanos al calendario para bredele, chocolate caliente o vin chaud.','Dulces y bebidas calientes','Pendiente','https://www.google.com/maps/search/?api=1&query=March%C3%A9+de+No%C3%ABl+Turckheim'],['La Soï · Colmar','Cena económica recomendada tras volver a Colmar; confirmar cierre de miércoles y disponibilidad.','Tartes flambées','10–20 € · 4,7/5','https://www.google.com/maps/search/?api=1&query=Restaurant+La+Soi+Colmar']]],
-['11','Viernes 11 · Kaysersberg y Estrasburgo',[['Au 119 · Kaysersberg','Primera opción rápida antes de Estrasburgo.','Flammkuchen 10 €, crêpes 6–8 €, choucroute o baeckeoffe 20 €','Económico','https://www.google.com/maps/search/?api=1&query=Au+119+Kaysersberg'],['Winstub du Chambard','Alternativa gastronómica especial ligada a Le Chambard.','Cocina alsaciana','30–45 € · 4,4/5','https://www.google.com/maps/search/?api=1&query=Winstub+du+Chambard'],['La Palme d’Or','Brasserie y salón de té en Rue du Général de Gaulle.','Comida y merienda','15–25 €','https://www.google.com/maps/search/?api=1&query=La+Palme+d%27Or+Kaysersberg'],['Pâtisserie Christian · Estrasburgo','Merienda elegante de pastelería y chocolate.','Chocolate caliente y repostería','8–14 €','https://www.christian.fr/'],['Bistrot & Chocolat','Pausa cálida junto al centro; opciones vegetarianas.','Chocolate caliente; plato del día','Desde 12,90 €','https://www.bistrotetchocolat.fr/'],['Le Tire-Bouchon','Primera opción de cena cerca de la catedral; reservar.','Choucroute, baeckeoffe, codillo al Munster','Principales 20,90–27,90 €; menú desde 31,90 € · 4,3/5','https://www.google.com/maps/search/?api=1&query=Le+Tire+Bouchon+Strasbourg'],['Fink Stuebel','Winstub histórica y acogedora.','Cocina alsaciana','25–35 € · 4,6/5','https://www.google.com/maps/search/?api=1&query=Fink+Stuebel+Strasbourg'],['Flam’s','Alternativa de tartes flambées para compartir.','Flammkuchen','15–20 € · 4,3/5','https://www.google.com/maps/search/?api=1&query=Flams+Strasbourg']]],
+['10','Jueves 10 · Pueblos de Alsacia',[['L’Atelier de Béné · Eguisheim','Primera opción de almuerzo casero con productos locales.','Tartes flambées','15–25 €','https://www.google.com/maps/search/?api=1&query=L%27Atelier+de+B%C3%A9n%C3%A9+Eguisheim'],['Les Épicuriens du Rempart · Eguisheim','Alternativa económica e informal para una pausa rápida.','Quiches, crêpes, gofres, croque-monsieur','4,50–19,50 €','https://www.google.com/maps/search/?api=1&query=Les+Epicuriens+du+Rempart+Eguisheim'],['Caveau d’Eguisheim','Opción tradicional en la plaza del castillo, con ambiente vitivinícola.','Platos alsacianos y vinos','25–35 € · 4,4/5','https://www.google.com/maps/search/?api=1&query=Caveau+d%27Eguisheim'],['Le Caveau des Rois · Riquewihr','Antigua cava rústica: mejor para degustación o merienda si ya se ha almorzado.','Cocina tradicional','20–35 €','https://www.google.com/maps/search/?api=1&query=Le+Caveau+des+Rois+Riquewihr'],['Mercados de Turckheim','Puestos cercanos al calendario para bredele, chocolate caliente o vin chaud.','Dulces y bebidas calientes','Pendiente','https://www.google.com/maps/search/?api=1&query=March%C3%A9+de+No%C3%ABl+Turckheim'],['Compra para desayunos · Colmar','Priorizar la compra en supermercado y desayunar en el apartamento de Colmar. Incluye desayunos y tentempiés del grupo para evitar gastos innecesarios durante las jornadas.','Pan, fruta, yogures, bebidas y tentempiés','Presupuesto orientativo del grupo: 60 €','/preparativos/'],['Ô Tour du Grill · Colmar','Cena recomendada a las 19:45 tras regresar de Turckheim. Buffet libre de cocina francesa, internacional y parrillada, con entrantes, guisos, hamburguesas, carnes, pescados, mariscos y postres ilimitados. Dirección: 8 rue Curie, Colmar. Estado: recomendado, pendiente de reserva.','Buffet libre y parrillada','Cena martes–jueves: 24,90 €/persona · 124,50 € para cinco, más bebidas · 18:45–22:00','https://www.google.com/maps/search/?api=1&query=%C3%94+Tour+du+Grill+8+rue+Curie+Colmar','+33389240062','Recomendado · pendiente de reserva'],['La Soï · Colmar','Alternativa económica tras volver a Colmar; confirmar disponibilidad.','Tartes flambées','10–20 € · 4,7/5','https://www.google.com/maps/search/?api=1&query=Restaurant+La+Soi+Colmar']]],
+['11','Viernes 11 · Kaysersberg y Estrasburgo',[['Au 119 · Kaysersberg','Primera opción rápida antes de Estrasburgo.','Flammkuchen 10 €, crêpes 6–8 €, choucroute o baeckeoffe 20 €','Económico','https://www.google.com/maps/search/?api=1&query=Au+119+Kaysersberg'],['Winstub du Chambard','Alternativa gastronómica especial ligada a Le Chambard.','Cocina alsaciana','30–45 € · 4,4/5','https://www.google.com/maps/search/?api=1&query=Winstub+du+Chambard'],['La Palme d’Or','Brasserie y salón de té en Rue du Général de Gaulle.','Comida y merienda','15–25 €','https://www.google.com/maps/search/?api=1&query=La+Palme+d%27Or+Kaysersberg'],['Pâtisserie Christian · Estrasburgo','Merienda elegante de pastelería y chocolate.','Chocolate caliente y repostería','8–14 €','https://www.christian.fr/'],['Bistrot & Chocolat','Pausa cálida junto al centro; opciones vegetarianas.','Chocolate caliente; plato del día','Desde 12,90 €','https://www.bistrotetchocolat.fr/'],['Le Tire-Bouchon','Alternativa de cena cerca de la catedral; reservar.','Choucroute, baeckeoffe, codillo al Munster','Principales 20,90–27,90 € · 4,3/5','https://www.google.com/maps/search/?api=1&query=Le+Tire+Bouchon+Strasbourg'],['Fink Stuebel','Winstub histórica y acogedora.','Cocina alsaciana','25–35 € · 4,6/5','https://www.google.com/maps/search/?api=1&query=Fink+Stuebel+Strasbourg']]],
 ['12','Sábado 12 · Ribeauvillé y Gengenbach',[['Mercado medieval · Ribeauvillé','Primera opción de almuerzo: experiencia navideña con puestos y cocina tradicional.','Asados, especialidades medievales y bebidas calientes','Estimación grupo 65 €','https://www.google.com/maps/search/?api=1&query=March%C3%A9+m%C3%A9di%C3%A9val+Ribeauvill%C3%A9'],['Winstub Zum Pfifferhus','Alternativa a cubierto si hace frío.','Cocina alsaciana','20–30 € · 4,2/5','https://www.google.com/maps/search/?api=1&query=Winstub+Zum+Pfifferhus'],['Schaal & Co','Pastelería artesanal de Grand Rue.','Chocolate caliente, kougelhopf','Horario habitual sábado 07–12 y 14–17','https://schaalandco.com/'],['Café Birnbräuer · Gengenbach','Merienda de Selva Negra; confirmar nombre y horario antes del viaje.','Tarta Selva Negra y bombones','7–12 €','https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Birnbr%C3%A4uer+Gengenbach'],['Gasthaus Zum Turm','Primera opción para la última cena alemana.','Especialidades regionales y codillo','11–30 € · 4,6/5','https://www.google.com/maps/search/?api=1&query=Gasthaus+Zum+Turm+Gengenbach'],['Cocotte · Die Schwarzwald Brasserie','Alternativa contemporánea de Baden.','Cocina regional','20–30 € · 4,5/5','https://www.google.com/maps/search/?api=1&query=Cocotte+Gengenbach'],['Mercado de Gengenbach','Cena informal tras el calendario; el conductor debe elegir Kinderpunsch.','Bratwurst, Flammkuchen, Lebkuchen, Stollen','Pendiente','https://www.google.com/maps/search/?api=1&query=Weihnachtsmarkt+Gengenbach']]],
 ['13','Domingo 13 · Regreso',[['Desayuno preparado','Preparar la noche anterior agua, tentempiés y desayuno para evitar gastos innecesarios en el aeropuerto.','Fruta, pan, dulces y bebidas sin alcohol','Incluido en extras','/preparativos/']]]
 ];
+
+const flams = restaurantPlans.find(({ id }) => id === 'flams');
 ---
-<BaseLayout title="Sabores de Navidad · Alsacia 2026"><section class="gastro-hero"><div><p class="eyebrow">Sabores de Navidad</p><h1>Sabores de Navidad</h1><p>Una ruta gastronómica por Alsacia y la Selva Negra: winstubs, chocolate artesanal y mercados de Adviento.</p></div></section><section class="gastro-section"><nav class="day-nav" aria-label="Índice gastronómico">{days.map(([id,title])=><a href={`#dia-${id}`}>{title}</a>)}</nav></section>{days.map(([id,title,places])=><section id={`dia-${id}`} class="gastro-section"><header><p class="eyebrow">Propuesta orientativa</p><h2>{title}</h2></header><div class="food-grid">{places.map(([name,description,specialties,price,url])=><article class="food-card"><div class="food-card__body"><h3>{name}</h3><p>{description}</p><p><strong>Especialidades:</strong> {specialties}</p><p class="food-card__tip"><strong>Precio:</strong> {price}</p><a href={url} target={url.startsWith('http')?'_blank':undefined} rel="noreferrer">Ver ubicación o web</a></div></article>)}</div></section>)}<section class="gastro-section"><header><p class="eyebrow">Cultura gastronómica</p><h2>Sabores que no podemos perdernos</h2></header><div class="food-grid">{gastronomy.map(food=><FoodCard food={food}/>)}</div></section><section class="gastro-section"><h2>Presupuesto gastronómico</h2><p>Objetivo estimado para cinco personas: <strong>850 €</strong>, con límite flexible de 950 €. Incluye comidas, cenas, dulces, desayunos y extras; no son reservas ni precios cerrados.</p></section></BaseLayout>
+<BaseLayout title="Sabores de Navidad · Alsacia 2026">
+  <section class="gastro-hero">
+    <div>
+      <p class="eyebrow">Sabores de Navidad</p>
+      <h1>Sabores de Navidad</h1>
+      <p>Una ruta gastronómica por Alsacia y la Selva Negra: winstubs, chocolate artesanal y mercados de Adviento.</p>
+    </div>
+  </section>
+
+  <section class="gastro-section">
+    <nav class="day-nav" aria-label="Índice gastronómico">
+      {days.map(([id, title]) => <a href={`#dia-${id}`}>{title}</a>)}
+    </nav>
+  </section>
+
+  {days.map(([id, title, places]) => (
+    <section id={`dia-${id}`} class="gastro-section">
+      <header>
+        <p class="eyebrow">Propuesta orientativa</p>
+        <h2>{title}</h2>
+      </header>
+      <div class="food-grid">
+        {
+          id === '11' && flams && (
+            <article class="food-card food-card--recommended">
+              <div class="food-card__body">
+                <p class="food-card__status">Nuestra recomendación · pendiente de reserva</p>
+                <h3>{flams.name}</h3>
+                <p>{flams.description}</p>
+                <p><strong>Dirección:</strong> {flams.address}</p>
+                <p><strong>Horario:</strong> {flams.hours}</p>
+                <p class="food-card__tip"><strong>Hora recomendada:</strong> 19:00 · {flams.groupPrice}</p>
+
+                <div class="flams-formulas" aria-label="Fórmulas de Flam’s">
+                  {flams.formulas?.map((formula) => (
+                    <section class:list={['flams-formula', { 'flams-formula--recommended': formula.recommended }]}>
+                      {formula.recommended && <p>Nuestra recomendación</p>}
+                      <h4>{formula.name}</h4>
+                      <strong>{formula.pricePerPerson}</strong>
+                      <span>{formula.groupPrice}</span>
+                      <ul>
+                        {formula.inclusions.map((inclusion) => <li>{inclusion}</li>)}
+                      </ul>
+                      {formula.note && <small>{formula.note}</small>}
+                    </section>
+                  ))}
+                </div>
+
+                {flams.formulaNotice && <p class="food-card__notice">{flams.formulaNotice}</p>}
+                <div class="food-card__actions">
+                  {flams.phone && <a class="button" href={`tel:${flams.phone}`}>Llamar</a>}
+                  {flams.officialUrl && <a class="button" href={flams.officialUrl} target="_blank" rel="noreferrer">Web oficial</a>}
+                  {flams.mapsUrl && <a class="button" href={flams.mapsUrl} target="_blank" rel="noreferrer">Google Maps</a>}
+                  {flams.menuUrl && <a class="button" href={flams.menuUrl} target="_blank" rel="noreferrer">Consultar carta</a>}
+                </div>
+              </div>
+            </article>
+          )
+        }
+        {places.map(([name, description, specialties, price, url, phone, status]) => (
+          <article class="food-card">
+            <div class="food-card__body">
+              <h3>{name}</h3>
+              {status && <p class="food-card__status">{status}</p>}
+              <p>{description}</p>
+              <p><strong>Especialidades:</strong> {specialties}</p>
+              <p class="food-card__tip"><strong>Precio:</strong> {price}</p>
+              <div class="food-card__actions">
+                {phone && <a class="button" href={`tel:${phone}`}>Llamar</a>}
+                <a
+                  class:list={{ button: Boolean(phone) }}
+                  href={url}
+                  target={url.startsWith('http') ? '_blank' : undefined}
+                  rel="noreferrer"
+                >
+                  {phone ? 'Abrir Google Maps' : 'Ver ubicación o web'}
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="gastro-section">
+    <header>
+      <p class="eyebrow">Cultura gastronómica</p>
+      <h2>Sabores que no podemos perdernos</h2>
+    </header>
+    <div class="food-grid">{gastronomy.map((food) => <FoodCard food={food} />)}</div>
+  </section>
+
+  <section class="gastro-section">
+    <h2>Presupuesto gastronómico</h2>
+    <p>Objetivo estimado para cinco personas: <strong>850 €</strong>, con límite flexible de 950 €. Incluye comidas, cenas, dulces, desayunos y extras; no son reservas ni precios cerrados.</p>
+  </section>
+
+  <style>
+    .food-card__status {
+      margin: .15rem 0 .65rem;
+      color: var(--wine);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .food-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-top: 1rem;
+    }
+
+    .food-card__actions .button,
+    .food-card__actions a:not(.button) {
+      margin-top: 0;
+    }
+
+    .food-card__actions a:not(.button) {
+      align-self: center;
+    }
+
+    .food-card--recommended {
+      border-top-color: var(--wine);
+    }
+
+    .flams-formulas {
+      display: grid;
+      gap: .6rem;
+      margin: 1rem 0;
+    }
+
+    .flams-formula {
+      padding: .8rem;
+      border: 1px solid #dfd0b8;
+      background: #fffaf0;
+    }
+
+    .flams-formula--recommended {
+      border-left: 3px solid var(--wine);
+      background: #f7eee2;
+    }
+
+    .flams-formula > p,
+    .flams-formula h4,
+    .flams-formula ul,
+    .flams-formula small {
+      margin: 0;
+    }
+
+    .flams-formula > p {
+      margin-bottom: .3rem;
+      color: var(--wine);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .flams-formula h4 {
+      font-size: 1.1rem;
+    }
+
+    .flams-formula > strong,
+    .flams-formula > span {
+      display: block;
+    }
+
+    .flams-formula > strong {
+      margin-top: .35rem;
+      color: var(--wine);
+    }
+
+    .flams-formula > span,
+    .flams-formula li,
+    .flams-formula small,
+    .food-card__notice {
+      font-size: .82rem;
+      line-height: 1.4;
+    }
+
+    .flams-formula ul {
+      padding-left: 1.05rem;
+    }
+
+    .flams-formula small {
+      display: block;
+      margin-top: .5rem;
+      color: var(--forest);
+    }
+
+    .food-card__notice {
+      margin: .8rem 0 0;
+      color: var(--forest);
+    }
+  </style>
+</BaseLayout>

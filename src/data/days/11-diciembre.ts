@@ -262,7 +262,7 @@ export const day11: TripDay = {
 
         'MERIENDA ESPECIAL · Chocolate caliente y pastelería en Pâtisserie Christian o Bistrot & Chocolat, según apertura y disponibilidad.',
 
-        'CENA · Consultar Le Tire-Bouchon, Fink Stuebel y Flam’s en nuestra guía gastronómica.',
+        'CENA · Flam’s Strasbourg – Rue des Frères es la primera opción a las 19:00; consultar también Le Tire-Bouchon y Fink Stuebel como alternativas en nuestra guía gastronómica.',
 
         'FOTOGRAFÍAS · Catedral desde Rue Mercière, Maison Kammerzell, canales de Petite France, Rue des Orfèvres y Gran Árbol de Place Kléber.',
 
@@ -662,12 +662,12 @@ export const day11: TripDay = {
 
     activity(
       '19:00–20:15',
-      'Cena en Estrasburgo',
-      'Centro histórico',
+      'Cena en Flam’s Strasbourg – Rue des Frères',
+      '29 rue des Frères, Estrasburgo',
       '1 h 15 min',
       'pendiente',
-      2,
-      'Primera opción propuesta: Le Tire-Bouchon, para una cena tradicional alsaciana. Alternativas: Fink Stuebel o Flam’s para una opción más económica e informal. Consultar /gastronomia/. Recomendable reservar para cinco personas.',
+      1,
+      'Primera opción recomendada a las 19:00: Flam’s Strasbourg – Rue des Frères, cerca de la catedral. Propuesta preferida: fórmula Navidad, 23,90 € por persona y 119,50 € para cinco, con flammekueches saladas ilimitadas, bebida de aperitivo y entrante o postre. Pendiente de reserva y de confirmar la disponibilidad de esta fórmula especial. Alternativas conservadas: Le Tire-Bouchon o Fink Stuebel. Consultar enlaces, carta y condiciones en /gastronomia/.',
     ),
 
     activity(

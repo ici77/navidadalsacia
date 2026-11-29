@@ -32,6 +32,15 @@ export interface GastronomyDayRecommendation {
   href: string;
 }
 
+export interface RestaurantFormula {
+  name: string;
+  pricePerPerson: string;
+  groupPrice: string;
+  inclusions: string[];
+  recommended?: boolean;
+  note?: string;
+}
+
 export interface RestaurantPlan {
   id?: string;
   name?: string;
@@ -51,6 +60,7 @@ export interface RestaurantPlan {
   reviewSummary?: string;
   address?: string;
   officialUrl?: string;
+  menuUrl?: string;
   mapsUrl?: string;
   bookingUrl?: string;
   phone?: string;
@@ -59,6 +69,8 @@ export interface RestaurantPlan {
   recommended?: boolean;
   tags?: string[];
   image?: string;
+  formulas?: RestaurantFormula[];
+  formulaNotice?: string;
   status: 'pendiente';
   reason: string;
 }
@@ -81,7 +93,7 @@ const maps = (
 
 type RestaurantInput = Omit<
   RestaurantPlan,
-  'status' | 'mapsUrl'
+  'status'
 > & {
   id: string;
   name: string;
@@ -94,7 +106,7 @@ const restaurant = (
 ): RestaurantPlan => ({
   ...data,
   status: 'pendiente',
-  mapsUrl: maps(
+  mapsUrl: data.mapsUrl ?? maps(
     data.name,
     data.town,
     data.country ?? 'Francia'
@@ -893,26 +905,69 @@ export const restaurantPlans: RestaurantPlan[] = [
 
   restaurant({
     id: 'flams',
-    name: 'Flam’s',
+    name: 'Flam’s Strasbourg – Rue des Frères',
     town: 'Estrasburgo',
     day: '11',
-    moment: 'Cena informal',
+    moment: 'Cena · 19:00',
     category: 'Restaurante',
+    cuisine: 'Cocina tradicional alsaciana',
+    address: '29 rue des Frères, 67000 Strasbourg, Francia',
     description:
-      'Restaurante especializado en tartes flambées, con fórmulas pensadas para compartir y disfrutar de distintos sabores.',
+      'Restaurante de flammekueches ilimitadas preparadas al momento, en pleno centro histórico y cerca de la catedral de Estrasburgo.',
     specialties: [
-      'Tartes flambées variadas',
-      'Fórmulas para grupos',
+      'Flammekueches ilimitadas',
+      'Fórmulas clásicas, creativas y gourmet',
     ],
-    price: '15–20 €',
-    groupPrice: '75–100 €',
-    rating: 4.3,
-    reviews: 8400,
-    reviewSummary:
-      'Ambiente informal y buena opción para grupos. El servicio puede variar en momentos de mucha afluencia.',
-    tags: ['Económico', 'Comida informal'],
+    price: 'Fórmula Navidad: 23,90 € por persona',
+    groupPrice: '119,50 € para cinco personas',
+    officialUrl: 'https://flams.fr/',
+    menuUrl: 'https://flams.fr/index.php/carte-flams-freres/',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Flams+29+rue+des+Freres+Strasbourg',
+    phone: '+33388363690',
+    hours:
+      'Lunes–jueves 11:30–23:00 · viernes y sábado 11:30–00:00 · domingo 11:30–23:00',
+    bookingAdvice:
+      'Recomendado para las 19:00 del viernes 11. Pendiente de reserva; confirmar especialmente la disponibilidad de la fórmula Navidad.',
+    recommended: true,
+    tags: ['Nuestra recomendación', 'Flammekueches ilimitadas', 'Centro histórico'],
+    formulas: [
+      {
+        name: 'Alsaciana',
+        pricePerPerson: '15,90 € por persona',
+        groupPrice: '79,50 € los cinco',
+        inclusions: [
+          'Flammekueches clásicas y de pollo ilimitadas',
+          'Una ensalada verde pequeña',
+        ],
+      },
+      {
+        name: 'Hopla',
+        pricePerPerson: '21,90 € por persona',
+        groupPrice: '109,50 € los cinco',
+        inclusions: [
+          'Flammekueches clásicas, de pollo, creaciones especiales y gourmet ilimitadas',
+          'Un entrante o un postre por persona',
+        ],
+      },
+      {
+        name: 'Navidad',
+        pricePerPerson: '23,90 € por persona',
+        groupPrice: '119,50 € los cinco',
+        inclusions: [
+          'Todas las flammekueches saladas ilimitadas',
+          'Una bebida de aperitivo por persona: cerveza, Kir tradicional o navideño, vino blanco, zumo, refresco o agua mineral',
+          'Un entrante o un postre por persona; postres de carta o media flammekueche dulce',
+        ],
+        recommended: true,
+        note:
+          'Confirmar que esta fórmula especial esté disponible el 11 de diciembre.',
+      },
+    ],
+    formulaNotice:
+      'Toda la mesa debe contratar la misma fórmula. Los cinco viajeros aplican tarifa de adulto.',
     reason:
-      'Alternativa económica si necesitamos cenar rápidamente.',
+      'Primera opción para la cena del viernes: está cerca de la catedral y permite una cena ágil y compartida a las 19:00.',
   }),
 
   restaurant({
@@ -1177,7 +1232,7 @@ export const gastronomyDays: GastronomyDayRecommendation[] = [
     day: 'Viernes 11',
     title: 'Kaysersberg y Estrasburgo',
     text:
-      'Almuerzo temprano en Kaysersberg, visita a una chocolatería artesanal y merienda especial en el salón de té Christian de Estrasburgo. Para cenar, nuestra primera elección es Le Tire-Bouchon, con Fink Stuebel y Flam’s como alternativas.',
+      'Almuerzo temprano en Kaysersberg, visita a una chocolatería artesanal y merienda especial en el salón de té Christian de Estrasburgo. Para cenar a las 19:00, Flam’s Strasbourg – Rue des Frères es nuestra recomendación; Le Tire-Bouchon y Fink Stuebel se mantienen como alternativas.',
     href: '/itinerario/11-diciembre/',
   },
   {

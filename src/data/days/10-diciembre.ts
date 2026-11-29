@@ -523,7 +523,7 @@ export const day10: TripDay = {
       '30 min',
       'previsto',
       1,
-      'Desayunar tranquilamente, preparar ropa de abrigo y comprobar la previsión meteorológica. Llevar agua, batería externa y una bolsa para las compras navideñas.',
+      'Priorizar el desayuno en el apartamento de Colmar con compra de supermercado. Reservar un presupuesto orientativo de 60 € para desayunos y tentempiés del grupo. Preparar ropa de abrigo, comprobar la previsión meteorológica y llevar agua, batería externa y una bolsa para las compras navideñas.',
     ),
 
     activity(
@@ -668,12 +668,12 @@ export const day10: TripDay = {
 
     activity(
       '19:45–21:15',
-      'Cena alsaciana en Colmar',
-      'Centro histórico',
+      'Cena en Ô Tour du Grill',
+      '8 rue Curie, Colmar',
       '1 h 30 min',
       'pendiente',
-      2,
-      'Primera opción propuesta: Restaurant La Soï, especializado en tartes flambées. Alternativas: Flamm’Anna, Schwendi Bier und Wistub o Wistub Brenner para una cena más especial. Consultar /gastronomia/. Confirmar apertura y disponibilidad para cinco personas.',
+      1,
+      'Recomendado para las 19:45, pendiente de reserva. Buffet libre de cocina francesa, internacional y parrillada, con entrantes, guisos, hamburguesas, carnes, pescados, mariscos y postres. Cena de martes a jueves: 24,90 € por persona; coste estimado para cinco: 124,50 €, más bebidas si no están incluidas. Horario de cena: 18:45–22:00. Teléfono: +33 3 89 24 00 62. Alternativas conservadas: La Soï, Flamm’Anna, Schwendi Bier und Wistub o Wistub Brenner. Consultar /gastronomia/.',
     ),
 
     activity(
