@@ -257,14 +257,6 @@
     font-size: 0.86rem;
   }
 
-  @media (min-width: 1100px) {
-    .day-quick-nav {
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(0, 1fr);
-      grid-template-columns: unset;
-    }
-  }
-
   .experience-feature--detail {
     grid-template-columns: 1fr;
   }
@@ -283,6 +275,14 @@
   .day-nav__status {
     text-align: left;
     white-space: normal;
+  }
+}
+
+@media (min-width: 1100px) {
+  .day-quick-nav {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-columns: unset;
   }
 }
 
