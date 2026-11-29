@@ -36,7 +36,7 @@ export const day09: TripDay = {
         'Mercados opcionales: Dominicains, Jeanne d’Arc y mercado gourmet de rue de la Montagne Verte',
       ],
       monuments: [
-        { id: 'petite-venise', name: 'Petite Venise · canales de la Lauch', priority: 1, description: 'El tramo más fotogénico de los antiguos canales hortelanos; observar fachadas, reflejos y barcas.' },
+        { id: 'petite-venise', name: 'Petite Venise · canales de la Lauch', priority: 1, description: 'El tramo más fotogénico de los antiguos canales hortelanos; observar fachadas, reflejos y barcas.', photo: { src: '/images/colmar1.jpg', alt: 'Barcas iluminadas con coro infantil en la Petite Venise de Colmar' } },
         { id: 'pont-turenne', name: 'Pont de Turenne', priority: 1, description: 'Mirador natural sobre la Lauch y punto recomendado para esperar los villancicos.' },
         { id: 'quai-poissonnerie', name: 'Quai de la Poissonnerie', priority: 1, description: 'Antiguo muelle de pescadores con fachadas estrechas y entramado de madera.' },
         { id: 'marche-couvert', name: 'Marché Couvert', priority: 2, description: 'Referencia gastronómica y refugio práctico si llueve.' },

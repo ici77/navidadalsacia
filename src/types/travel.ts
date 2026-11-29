@@ -2,7 +2,7 @@ export type Status = 'confirmado' | 'previsto' | 'opcional' | 'pendiente';
 export interface Activity { time:string; title:string; place:string; duration:string; note?:string; status:Status; priority?:1|2|3 }
 export type TimelineActivity = Activity;
 export interface Photo { src:string; alt:string; caption?:string; objectPosition?:string }
-export interface Monument { id:string; name:string; priority:1|2|3; description?:string }
+export interface Monument { id:string; name:string; priority:1|2|3; description?:string; photo?:Photo }
 export interface WalkingStop { id:string; name:string; priority?:1|2|3 }
 export interface TravelLeg { from:string; to:string; mode:'coche'|'a pie'|'tranvía'|'vuelo'; detail:string }
 export interface Town { name:string; country?:'Francia'|'Alemania'; description:string; highlights:string[]; parking?:string; walk?:string[]; monuments?:Monument[]; coverImage?:Photo; gallery?:Photo[] }

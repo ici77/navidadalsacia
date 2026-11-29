@@ -1,7 +1,21 @@
 ---
 import type { Town } from '../../types/travel';
-import { townPhotos } from '../../data/photos';
 const { town } = Astro.props as { town: Town };
-const photos = townPhotos[town.name] ?? [];
 ---
-{town.monuments?.length ? <section id="monumentos" class="monument-section"><header><p class="eyebrow">Guía cultural</p><h2>Monumentos y lugares de interés</h2></header><div class="monument-grid">{town.monuments.map((monument, index) => { const photo = photos[index % Math.max(photos.length, 1)]; return <article><h3>{monument.name} <span class={`priority p${monument.priority}`}>{monument.priority}</span></h3>{photo && <img src={photo.src} alt={photo.alt} loading="lazy" width="1200" height="675"/>}<p>{monument.description}</p><p class="monument-tip">Observa los detalles de fachada, materiales y relación con la calle antes de continuar.</p><a target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${monument.name}, ${town.name}, ${town.country ?? ''}`)}`}>Abrir en Google Maps</a></article> })}</div></section> : null}
+{town.monuments?.length ? (
+  <section id="monumentos" class="monument-section">
+    <header><p class="eyebrow">Guía cultural</p><h2>Monumentos y lugares de interés</h2></header>
+    <div class="monument-grid">
+      {town.monuments.map((monument) => (
+        <article class:list={{ 'has-photo': Boolean(monument.photo) }}>
+          <div class="monument-copy">
+            <h3>{monument.name} <span class={`priority p${monument.priority}`}>{monument.priority}</span></h3>
+            <p>{monument.description}</p>
+          </div>
+          {monument.photo && <img src={monument.photo.src} alt={monument.photo.alt} loading="lazy" width="160" height="160" />}
+          <div class="monument-footer"><p class="monument-tip">Detalle útil: observa materiales, fachada y relación con la calle.</p><a target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${monument.name}, ${town.name}, ${town.country ?? ''}`)}`}>Ver en Google Maps</a></div>
+        </article>
+      ))}
+    </div>
+  </section>
+) : null}
