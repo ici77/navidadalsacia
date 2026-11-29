@@ -223,6 +223,18 @@
   overflow-wrap: anywhere;
 }
 
+.data-list article,
+.data-list > section,
+.data-list > article,
+.checklist fieldset,
+.checklist label {
+  min-width: 0;
+}
+
+.data-list article {
+  width: 100%;
+}
+
 @media (max-width: 780px) {
   .day-hero {
     padding: clamp(2.2rem, 8vw, 3rem) 1rem;
@@ -281,6 +293,22 @@
 
   .day-content > * + * {
     margin-top: 2rem;
+  }
+
+  .data-list,
+  .parking-section {
+    padding-inline: 1rem;
+  }
+
+  .parking-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .checklist {
+    grid-template-columns: 1fr;
+    padding: clamp(2rem, 8vw, 3rem) 1rem;
   }
 }
 
