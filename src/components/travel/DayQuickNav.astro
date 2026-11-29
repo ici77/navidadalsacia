@@ -1,5 +1,24 @@
 ---
 import type { TripDay } from '../../types/travel';
 const { day } = Astro.props as { day: TripDay };
+const links = [
+  { href: '#planning', label: 'Planning', visible: true },
+  { href: '#experiencia', label: 'Experiencia', visible: Boolean(day.experience) },
+  { href: '#localidades', label: 'Localidades', visible: true },
+  {
+    href: '#monumentos',
+    label: 'Monumentos',
+    visible: day.towns.some((town) => town.monuments?.length),
+  },
+  { href: '#aparcamientos', label: 'Aparcamientos', visible: Boolean(day.parkingIds?.length) },
+  { href: '#reservas', label: 'Reservas', visible: true },
+  { href: '#alternativas', label: 'Alternativas', visible: true },
+].filter((link) => link.visible);
 ---
-<nav class="day-quick-nav" aria-label="Índice de la jornada"><a href="#planning">Planning</a>{day.experience && <a href="#experiencia">Experiencia</a>}<a href="#localidades">Localidades</a>{day.towns.some(town => town.monuments?.length) && <a href="#monumentos">Monumentos</a>}{day.parkingIds?.length && <a href="#aparcamientos">Aparcamientos</a>}<a href="#reservas">Reservas</a><a href="#alternativas">Alternativas</a></nav>
+<nav class="day-quick-nav" aria-label="Índice de la jornada">
+  {links.map((link) => (
+    <a class="day-quick-nav__link" href={link.href}>
+      {link.label}
+    </a>
+  ))}
+</nav>
