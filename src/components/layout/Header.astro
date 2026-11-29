@@ -1,3 +1,166 @@
---- const links=[['Calendario','/'],['Itinerario','/itinerario/9-diciembre/'],['Gastronomía','/gastronomia/'],['Mapa','/mapa/'],['Reservas','/reservas/'],['Experiencias','/experiencias/'],['Desplazamientos','/desplazamientos/'],['Preparativos','/preparativos/']]; ---
-<header class="topbar"><a class="brand" href="/"><img class="brand-photo" src="/images/pueblo.png" alt="Alsacia y Selva Negra"/></a><nav aria-label="Principal">{links.map(([label,url])=><a href={url}>{label}</a>)}</nav><button class="snow-toggle" type="button" aria-pressed="true">Nieve</button></header><script>const snowButton=document.querySelector<HTMLButtonElement>('.snow-toggle');if(snowButton){const setSnow=(off:boolean)=>{document.body.classList.toggle('no-snow',off);snowButton.setAttribute('aria-pressed',String(!off));snowButton.textContent=off?'Activar nieve':'Nieve'};setSnow(localStorage.getItem('snow-off')==='1');snowButton.addEventListener('click',()=>{const off=!document.body.classList.contains('no-snow');localStorage.setItem('snow-off',off?'1':'0');setSnow(off)})}</script>
-<style>.brand-photo{width:2.25rem;height:2.25rem;border-radius:999px;object-fit:cover;display:block}</style>
+---
+const links = [
+  ['Calendario', '/'],
+  ['Itinerario', '/itinerario/9-diciembre/'],
+  ['Aparcamientos', '/aparcamientos/'],
+  ['Gastronomía', '/gastronomia/'],
+  ['Reservas', '/reservas/'],
+  ['Experiencias', '/experiencias/'],
+  ['Desplazamientos', '/desplazamientos/'],
+  ['Preparativos', '/preparativos/'],
+];
+
+const current = Astro.url.pathname;
+const isActive = (url: string) =>
+  url === '/' ? current === '/' : current.startsWith(url);
+---
+
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Alsacia y Selva Negra: inicio">
+    <img class="brand-photo" src="/images/pueblo.png" alt="Alsacia y Selva Negra" />
+  </a>
+
+  <nav class="desktop-nav" aria-label="Principal">
+    {links.map(([label, url]) => (
+      <a class:list={{ active: isActive(url) }} href={url}>{label}</a>
+    ))}
+  </nav>
+
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+    aria-label="Abrir menú"
+  >
+    <span aria-hidden="true">☰</span>
+  </button>
+
+  <button class="snow-toggle" type="button" aria-pressed="true">Nieve</button>
+</header>
+
+<nav id="mobile-menu" class="mobile-menu" aria-label="Menú principal" hidden>
+  {links.map(([label, url]) => (
+    <a class:list={{ active: isActive(url) }} href={url}>{label}</a>
+  ))}
+</nav>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.querySelector<HTMLElement>('#mobile-menu');
+
+  const setMenu = (open: boolean) => {
+    if (!toggle || !menu) return;
+
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    const icon = toggle.querySelector('span');
+    if (icon) icon.textContent = open ? '×' : '☰';
+  };
+
+  toggle?.addEventListener('click', () => {
+    setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenu(false);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (
+      menu &&
+      !menu.hidden &&
+      !menu.contains(event.target as Node) &&
+      !toggle?.contains(event.target as Node)
+    ) {
+      setMenu(false);
+    }
+  });
+
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  const snowButton = document.querySelector<HTMLButtonElement>('.snow-toggle');
+  if (snowButton) {
+    const setSnow = (off: boolean) => {
+      document.body.classList.toggle('no-snow', off);
+      snowButton.setAttribute('aria-pressed', String(!off));
+      snowButton.textContent = off ? 'Activar nieve' : 'Nieve';
+    };
+
+    setSnow(localStorage.getItem('snow-off') === '1');
+    snowButton.addEventListener('click', () => {
+      const off = !document.body.classList.contains('no-snow');
+      localStorage.setItem('snow-off', off ? '1' : '0');
+      setSnow(off);
+    });
+  }
+</script>
+
+<style>
+  .brand-photo {
+    display: block;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    object-fit: cover;
+  }
+
+  .menu-toggle,
+  .mobile-menu {
+    display: none;
+  }
+
+  .active {
+    color: var(--wine);
+  }
+
+  @media (max-width: 780px) {
+    .desktop-nav,
+    .snow-toggle {
+      display: none !important;
+    }
+
+    .menu-toggle {
+      display: grid;
+      width: 2.7rem;
+      height: 2.7rem;
+      place-items: center;
+      border: 1px solid var(--fir);
+      background: var(--ivory);
+      color: var(--fir);
+      font: 1.45rem var(--sans);
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      position: absolute;
+      z-index: 40;
+      top: 64px;
+      right: 0;
+      left: 0;
+      display: grid;
+      padding: .75rem 1rem 1rem;
+      background: var(--ivory);
+      border-bottom: 1px solid #d8c7aa;
+      box-shadow: 0 10px 24px #142b2933;
+    }
+
+    .mobile-menu[hidden] {
+      display: none;
+    }
+
+    .mobile-menu a {
+      padding: .8rem .4rem;
+      border-bottom: 1px solid #dfd0b8;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: 0;
+    }
+  }
+</style>

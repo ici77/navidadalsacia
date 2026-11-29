@@ -1,5 +1,31 @@
 ---
 import type { GastronomyItem } from '../../data/gastronomy';
-const {food}=Astro.props as {food:GastronomyItem}; const href=`/itinerario/${food.days[0]}-diciembre/`;
+
+const { food } = Astro.props as { food: GastronomyItem };
+const href = `/itinerario/${food.days[0]}-diciembre/`;
 ---
-<article class="food-card"><img src={food.image} alt={food.alt} width="960" height="540" loading="lazy" decoding="async"/><div class="food-card__body"><p class="food-card__region">{food.region}</p><h3>{food.name}</h3><p class="food-card__translation">{food.spanishName}</p><p>{food.description}</p><p><strong>Ingredientes:</strong> {food.ingredients.join(' · ')}</p><p><strong>Probar en:</strong> {food.towns.join(' · ')}</p><p class="food-card__tip">{food.tip}</p><a href={href}>Ver jornada relacionada</a></div></article>
+
+<article class="food-card">
+  {
+    food.image && (
+      <img
+        src={food.image}
+        alt={food.alt}
+        width="960"
+        height="540"
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
+  <div class="food-card__body">
+    <p class="food-card__region">{food.region}</p>
+    <h3>{food.name}</h3>
+    <p class="food-card__translation">{food.spanishName}</p>
+    <p>{food.description}</p>
+    <p><strong>Ingredientes:</strong> {food.ingredients.join(' · ')}</p>
+    <p><strong>Probar en:</strong> {food.towns.join(' · ')}</p>
+    <p class="food-card__tip">{food.tip}</p>
+    <a href={href}>Ver jornada relacionada</a>
+  </div>
+</article>
