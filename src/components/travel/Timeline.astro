@@ -1,0 +1,2 @@
+--- const {activities}=Astro.props; ---
+<ol class="timeline">{activities.map((a:any)=><li class={`activity ${a.status}`}><time>{a.time}</time><div><span class="status">{a.status}</span><h3>{a.title}</h3><p>{a.place} · {a.duration}</p>{a.note&&<small>{a.note}</small>}</div></li>)}</ol>

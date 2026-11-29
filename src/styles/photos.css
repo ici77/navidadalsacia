@@ -1,0 +1,1 @@
+.door-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s;z-index:0}.door-link:hover .door-photo,.door-link:focus-visible .door-photo,.door-link.is-opening .door-photo{opacity:.82}.door-link:hover .door-number,.door-link:focus-visible .door-number,.door-link.is-opening .door-number{opacity:.15;transition:opacity .3s}

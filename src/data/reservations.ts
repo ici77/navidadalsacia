@@ -1,0 +1,9 @@
+import type { Reservation } from '../types/travel';
+export const reservations:Reservation[]=[
+{id:'vuelo-ida',category:'Transporte',item:'easyJet EJU1034 · Sevilla → Basilea',detail:'9 dic · 09:35–12:15 · 569,95 € · 5 pasajeros · pagado. Llegar al aeropuerto sobre las 07:30; mochila máx. recomendada 40 × 30 × 20 cm.',status:'confirmado',day:'09'},
+{id:'taxi-top-car',category:'Transporte',item:'Taxi Top Car GmbH · EuroAirport → SIXT Lörrach',detail:'9 dic · 12:50 · Mercedes Vito Long · 55 € en efectivo · pedido recibido. Pendiente: punto de encuentro, salida del aeropuerto, seguimiento de vuelo y confirmar que SIXT concreto está incluido.',status:'pendiente',day:'09'},
+{id:'coche-sixt',category:'Transporte',item:'SIXT · Volkswagen Golf Variant manual o similar',detail:'9–13 dic · 371,10 € pagado · devolución 04:00 FKB. Incluye Francia, neumáticos de invierno, protección sin franquicia, ruedas/cristales y asistencia. Depósito reembolsable: 300 € (no es gasto).',status:'confirmado',day:'09'},
+{id:'colmar',category:'Alojamientos',item:'Apartamento de Frédérique · Colmar',detail:'9–11 dic · 317,10 € pagado · entrada autónoma desde 15:00 · aparcamiento incluido según anfitrión. No publicar códigos ni dirección completa.',status:'confirmado',day:'09'},
+{id:'selestat',category:'Alojamientos',item:'Apartamento de Michel · Sélestat',detail:'11–12 dic · 178,03 € · pendiente de aceptación, llegada nocturna y aparcamiento.',status:'pendiente',day:'11'},
+{id:'hotel-schwan',category:'Alojamientos',item:'Hotel Schwan · Hügelsheim',detail:'12–13 dic · 209 € · reservado, cobro previsto 9 dic. Confirmar aparcamiento, entrada/salida de madrugada y plazo de cancelación.',status:'pendiente',day:'12'},
+{id:'vuelo-vuelta',category:'Transporte',item:'Ryanair FR1214 · Karlsruhe/Baden-Baden → Sevilla',detail:'13 dic · 06:05–08:45 · 222,95 € · pagado. Recordatorio: check-in el 12 dic; mochila máx. recomendada 40 × 30 × 20 cm.',status:'confirmado',day:'13'}];

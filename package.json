@@ -1,0 +1,1 @@
+{"name":"alsacia-navidad","type":"module","scripts":{"dev":"astro dev","build":"astro check && astro build","preview":"astro preview"},"devDependencies":{"@astrojs/check":"latest","astro":"latest","typescript":"latest"}}

@@ -1,0 +1,2 @@
+--- import AdventDoor from './AdventDoor.astro'; import {days} from '../../data/trip'; import {dayCover} from '../../data/photos'; ---
+<section class="calendar" aria-label="Calendario de Adviento">{days.map((d,i)=><AdventDoor day={d.day} index={i+1} title={d.title} image={dayCover[d.day]} href={`/itinerario/${Number(d.day)}-diciembre/`}/>)}</section>
