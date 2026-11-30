@@ -850,7 +850,7 @@ export const restaurantPlans: RestaurantPlan[] = [
     moment: 'Cena',
     category: 'Winstub',
     description:
-      'Restaurante tradicional próximo a la catedral, con ambiente alsaciano y una carta de platos regionales. Buena opción para disfrutar de una cena completa antes de continuar hacia Sélestat.',
+      'Restaurante tradicional próximo a la catedral, con ambiente alsaciano y una carta de platos regionales. Buena alternativa para cenar antes de continuar hacia Bischoffsheim.',
     specialties: [
       'Choucroute',
       'Baeckeoffe',

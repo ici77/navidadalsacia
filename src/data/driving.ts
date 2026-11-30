@@ -257,7 +257,7 @@ export const drivingSegments: DrivingSegment[] = [
 
   /* ===================================================
      VIERNES 11 DE DICIEMBRE
-     KAYSERSBERG · ESTRASBURGO · SÉLESTAT
+     KAYSERSBERG · ESTRASBURGO · BISCHOFFSHEIM
      =================================================== */
 
   {
@@ -333,17 +333,17 @@ export const drivingSegments: DrivingSegment[] = [
 
     from: 'P+R Baggersee · Illkirch-Graffenstaden',
 
-    to: 'Apartamento de Sélestat',
+    to: 'Chez Fanny et Sébastien · Bischoffsheim',
 
-    distance: '≈ 40–50 km',
+    distance: '≈ 30–40 km',
 
-    usual: '≈ 35–45 min',
+    usual: '≈ 30–40 min',
 
     winter:
-      'Reservar 50–60 min de conducción nocturna, además del regreso en tranvía.',
+      'Reservar 40–55 min de conducción nocturna, además del regreso en tranvía.',
 
     roads:
-      'A35 en dirección sur hacia Sélestat y acceso urbano final al alojamiento.',
+      'A35 en dirección sur y acceso local final a Bischoffsheim; confirmar las indicaciones de Fanny.',
 
     roadType:
       'Principalmente autoroute y acceso urbano.',
@@ -353,12 +353,12 @@ export const drivingSegments: DrivingSegment[] = [
     light: 'Noche · salida prevista alrededor de las 20:45',
 
     notes:
-      'Regresar primero desde el centro de Estrasburgo al aparcamiento en tranvía. El tiempo de transporte público no está incluido en la duración de conducción. Una vez recogido el coche, utilizar la A35 hacia Sélestat. Es un recorrido principalmente llano, sin puertos de montaña. Comprobar posibles bancos de niebla y temperaturas próximas a cero. Confirmar previamente la aceptación del apartamento, su dirección exacta, el aparcamiento y la posibilidad de llegada entre las 21:30 y las 22:00.',
+      'Regresar primero desde el centro de Estrasburgo al aparcamiento en tranvía. El tiempo de transporte público no está incluido en la duración de conducción. Una vez recogido el coche, utilizar las vías principales y la A35 hacia Bischoffsheim. Es un recorrido principalmente llano. Comprobar niebla, temperaturas próximas a cero y la hora de llegada acordada con Fanny.',
 
     source: estimated,
 
     mapQuery:
-      'Parking Relais Baggersee Illkirch Graffenstaden to Selestat France',
+      'Parking Relais Baggersee Illkirch Graffenstaden to Bischoffsheim France',
   },
 
   /* ===================================================
@@ -369,16 +369,16 @@ export const drivingSegments: DrivingSegment[] = [
   {
     day: '12',
 
-    from: 'Apartamento de Sélestat',
+    from: 'Chez Fanny et Sébastien · Bischoffsheim',
 
     to: 'P+R Cordon-Schmidt · Bergheim',
 
-    distance: '≈ 12–18 km',
+    distance: '≈ 40–50 km',
 
-    usual: '≈ 15–25 min',
+    usual: '≈ 45–60 min',
 
     winter:
-      'Reservar 30–40 min y llegar al aparcamiento entre las 09:00 y las 09:30.',
+      'Reservar 60–75 min y llegar al aparcamiento entre las 09:30 y las 09:45.',
 
     roads:
       'A35/D83 y acceso local hacia Bergheim, según señalización especial del mercado medieval.',
@@ -388,7 +388,7 @@ export const drivingSegments: DrivingSegment[] = [
 
     difficulty: 1,
 
-    light: 'Luz natural · salida alrededor de las 08:30',
+    light: 'Luz natural · salida orientativa alrededor de las 08:45',
 
     notes:
       'No introducir Ribeauvillé centro como destino del navegador. Debemos dirigirnos directamente al aparcamiento disuasorio de Cordon-Schmidt, en Bergheim. La planificación anterior recoge unas 750 plazas y lanzaderas cada 20 minutos desde las 09:50, datos que debemos reconfirmar en el programa oficial. Comprobar también la tarifa, la ubicación de la parada y el servicio de regreso. Guardar todo el equipaje fuera de la vista antes de llegar.',
@@ -397,7 +397,7 @@ export const drivingSegments: DrivingSegment[] = [
       'Estimación de trayecto y programa de aparcamiento recopilado anteriormente.',
 
     mapQuery:
-      'Selestat France to 22 Route de Colmar 68750 Bergheim France',
+      'Bischoffsheim France to 22 Route de Colmar 68750 Bergheim France',
   },
 
   {

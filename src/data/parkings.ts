@@ -497,28 +497,28 @@ export const parkings: Parking[] = [
   },
 
   /* ===================================================
-     SÉLESTAT · NOCHE DEL VIERNES 11
+     BISCHOFFSHEIM · NOCHE DEL VIERNES 11
      =================================================== */
 
   {
-    id: 'selestat-apartamento',
+    id: 'bischoffsheim-fanny',
 
     day: '11',
 
-    town: 'Sélestat',
+    town: 'Bischoffsheim',
 
-    name: 'Aparcamiento del alojamiento',
+    name: 'Chez Fanny et Sébastien · Aparcamiento gratuito',
 
-    price: 'Pendiente de confirmar con el anfitrión',
+    price: 'Gratuito en la propiedad',
 
     notes:
-      'El apartamento de Michel está pendiente de aceptación en nuestra planificación actual. Antes de confirmar definitivamente este alojamiento debemos conocer la ubicación exacta, si dispone de plaza privada o estacionamiento público cercano y si podemos llegar entre las 21:30 y las 22:00. Es importante evitar tener que buscar aparcamiento de noche después de una jornada larga. No incorporar la dirección privada ni los códigos de acceso en una guía web pública.',
+      'Aparcamiento gratuito en la propiedad de Fanny y Sébastien. La dirección exacta y las instrucciones de llegada siguen pendientes de incorporar de forma privada; confirmar la hora concreta de llegada con Fanny antes de salir de Estrasburgo.',
 
     alternative:
-      'Aparcamiento nocturno próximo al alojamiento definitivo, pendiente de determinar.',
+      'Seguir exclusivamente las instrucciones de los anfitriones si hubiera cambios de acceso.',
 
     mapQuery:
-      'Selestat France',
+      'Bischoffsheim France',
   },
 
   /* ===================================================

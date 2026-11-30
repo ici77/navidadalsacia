@@ -58,10 +58,10 @@ export const day09: TripDay = {
      =================================================== */
 
   weatherPlan:
-    'Con lluvia moderada, mantener el recorrido por Petite Venise utilizando ropa impermeable. Alternar los paseos exteriores con el Marché Couvert, si continúa abierto, las tiendas del centro, chocolaterías y el mercado interior del Koïfhus. Los villancicos se celebran al aire libre: comprobar posibles cambios o cancelaciones. Si llueve intensamente, reducir el recorrido y disfrutar de una merienda o cena en una winstub tradicional.',
+    'Con lluvia, alternar el paseo con el Marché Couvert, el mercado interior del Koïfhus y las chocolaterías, según apertura. Comprobar si se mantienen los villancicos. Con lluvia intensa, reducir el recorrido.',
 
   trimPlan:
-    'Si el vuelo, el taxi o la recogida del coche se retrasan, ir directamente al apartamento, dejar el equipaje y caminar hacia Petite Venise. La prioridad absoluta es llegar antes de las 17:00 a los villancicos. Después, visitar los mercados que permanezcan abiertos y pasear por el casco antiguo iluminado. Podemos prescindir de Maison des Têtes, Maison Adolph y los mercados secundarios. Si estamos cansados, cenar pronto y regresar al apartamento.',
+    'Si hay retrasos, dejar el equipaje e ir directamente a Petite Venise antes del espectáculo. Prescindir de los monumentos secundarios y reducir el número de mercados.',
 
   /* ===================================================
      GUÍA CULTURAL DE COLMAR
@@ -74,18 +74,16 @@ export const day09: TripDay = {
       country: 'Francia',
 
       description:
-        'Colmar es una de las ciudades históricas más representativas de Alsacia, una región situada entre Francia y Alemania cuya identidad combina ambas tradiciones culturales. Durante la Edad Media fue una ciudad imperial vinculada al Sacro Imperio Romano Germánico y desarrolló una importante actividad comercial y artesanal. Su prosperidad se refleja en las antiguas viviendas de mercaderes, los templos góticos y las plazas del casco histórico. Los canales de la Lauch recuerdan la actividad de pescadores, hortelanos y transportistas. Las casas de entramado de madera, conocidas como maisons à colombages, constituyen uno de sus rasgos más característicos. Durante el Adviento, la iluminación, las decoraciones de las fachadas y los mercados transforman sus calles en uno de los escenarios navideños más reconocibles de Europa. Nuestra visita se centrará en Petite Venise, los mercados y el patrimonio medieval y renacentista.',
+        'Colmar fue una ciudad imperial del Sacro Imperio Romano Germánico y un importante centro comercial y artesanal. Su patrimonio medieval y renacentista refleja la convivencia de tradiciones francesas y germánicas. Durante el Adviento, sus canales y casas de entramado de madera se llenan de luces y decoraciones.',
 
       /* ===============================================
          MERCADOS Y EXPERIENCIAS IMPRESCINDIBLES
          =============================================== */
 
       highlights: [
-        'IMPRESCINDIBLE · Villancicos infantiles desde las barcas iluminadas de Petite Venise. Experiencia principal de nuestra primera jornada, prevista entre las 17:00 y las 18:00.',
 
-        'IMPRESCINDIBLE · Pasear junto a los canales de la Lauch y fotografiar las casas de entramado de madera desde Pont de Turenne y Quai de la Poissonnerie.',
 
-        'IMPRESCINDIBLE · Maison Pfister y Koïfhus, dos edificios esenciales para comprender la prosperidad comercial de Colmar durante la Edad Media y el Renacimiento.',
+
 
         'MERCADO DE PETITE VENISE · Place des Six Montagnes Noires. Mercado especialmente orientado a las familias, con decoraciones, dulces y ambiente de cuento. Es el más próximo a nuestra experiencia de los villancicos.',
 
@@ -99,11 +97,8 @@ export const day09: TripDay = {
 
         'MERCADO GOURMET · Espacio dedicado a la gastronomía. Consultar el plano oficial de 2026 para confirmar su ubicación y sus horarios específicos, que pueden ser diferentes a los de los demás mercados.',
 
-        'GASTRONOMÍA · Buscar una chocolatería artesanal, probar bredele y compartir varias tartes flambées. Consultar las recomendaciones detalladas en nuestra página de gastronomía.',
 
-        'FOTOGRAFÍAS · Pont de Turenne, Quai de la Poissonnerie, Place de l’Ancienne Douane, Maison Pfister y las fachadas iluminadas de Rue des Marchands.',
 
-        'CONSEJO · Los mercados tienen prioridad antes de las 19:00. Después del cierre, podemos seguir disfrutando de las calles, los canales, las fachadas y la iluminación sin depender de los horarios comerciales.',
       ],
 
       /* ===============================================
@@ -232,33 +227,14 @@ export const day09: TripDay = {
          =============================================== */
 
       walk: [
-        '1. Salir del apartamento en dirección a Place de la Gare. Comenzar el recorrido sin necesidad de utilizar nuevamente el coche.',
-
-        '2. Atravesar Champ de Mars en dirección al casco histórico. Si vamos justos de tiempo, elegir el camino más directo hacia Petite Venise.',
-
-        '3. Llegar a Pont de Turenne antes de las 16:30, si es posible. Realizar las primeras fotografías del canal.',
-
-        '4. Recorrer el entorno de Place des Six Montagnes Noires y Petite Venise. Visitar los puestos cercanos si disponemos de margen.',
-
-        '5. Buscar una posición adecuada desde Pont de Turenne o Quai de la Poissonnerie para contemplar las barcas.',
-
-        '6. Disfrutar de los villancicos infantiles previstos a las 17:00.',
-
-        '7. Pasear por Quai de la Poissonnerie, contemplar las fachadas y acercarnos al Marché Couvert si continúa abierto.',
-
-        '8. Continuar hacia Place de l’Ancienne Douane y el Koïfhus. Aprovechar los últimos minutos de apertura de los mercados.',
-
-        '9. Si queda tiempo antes del cierre, acercarnos a los puestos de Jeanne d’Arc o los Dominicos. No intentar recorrer todos los mercados.',
-
-        '10. Después de las 19:00, caminar por Rue des Marchands hasta Maison Pfister.',
-
-        '11. Continuar hacia Place de la Cathédrale para contemplar Saint-Martin y Maison Adolph.',
-
-        '12. Visitar Maison des Têtes únicamente si disponemos de tiempo y energía.',
-
-        '13. Cenar en Flamm’Anna, Schwendi o alguna de las alternativas de nuestra guía gastronómica.',
-
-        '14. Regresar caminando al apartamento por las calles iluminadas.',
+        'Apartamento → Place de la Gare → Champ de Mars.',
+        'Pont de Turenne → Place des Six Montagnes Noires.',
+        'Quai de la Poissonnerie → Marché Couvert.',
+        'Place de l’Ancienne Douane → Koïfhus.',
+        'Rue des Marchands → Maison Pfister.',
+        'Place de la Cathédrale → Saint-Martin y Maison Adolph.',
+        'Dominicos, Jeanne d’Arc y Maison des Têtes: desvíos opcionales según tiempo y apertura.',
+        'Regreso al apartamento a pie.',
       ],
     },
   ],
@@ -268,7 +244,7 @@ export const day09: TripDay = {
      =================================================== */
 
   experience:
-    'Villancicos infantiles desde las barcas iluminadas de Petite Venise. Esta tradición navideña reúne a coros infantiles que interpretan canciones de Navidad mientras navegan por los canales de la Lauch. Las luces de las embarcaciones y los reflejos de las viviendas sobre el agua convierten el espectáculo en una de las experiencias más especiales de Colmar. Horario previsto para nuestra visita: 17:00–18:00. Llegar con al menos 30 minutos de antelación. Actividad gratuita, al aire libre y sujeta a las condiciones meteorológicas. Consultar el programa municipal antes de acudir.',
+    'Coros infantiles interpretan canciones navideñas desde las barcas del río Lauch. Los reflejos de las luces sobre el agua convierten esta tradición en el momento más especial del día. Actividad gratuita al aire libre; consultar el programa municipal y la meteorología.',
 
   /* ===================================================
      PLANNING DETALLADO
@@ -282,7 +258,7 @@ export const day09: TripDay = {
       '2 h aproximadamente',
       'previsto',
       1,
-      'Llevar documentación, tarjetas de embarque y equipaje preparado conforme a las condiciones de la tarifa contratada.',
+      'Documentación, tarjetas de embarque y equipaje de mano.',
     ),
 
     activity(
@@ -292,7 +268,7 @@ export const day09: TripDay = {
       '2 h 40 min',
       'confirmado',
       1,
-      'Comienza nuestro viaje navideño. Viajamos únicamente con equipaje de mano según las reservas contratadas.',
+      'Vuelo confirmado.',
     ),
 
     activity(
@@ -302,7 +278,7 @@ export const day09: TripDay = {
       '35 min',
       'previsto',
       1,
-      'Seguir las instrucciones de la empresa de taxi. Confirmar previamente el sector de salida del aeropuerto y el punto exacto de recogida.',
+      'Salir por el sector francés; el conductor contactará por teléfono.',
     ),
 
     activity(
@@ -310,9 +286,9 @@ export const day09: TripDay = {
       'Traslado privado a Lörrach',
       'EuroAirport → SIXT Lörrach',
       'Orientativo',
-      'pendiente',
+      'confirmado',
       1,
-      'Solicitud de traslado para cinco personas realizada a Top Car. Precio acordado de referencia: 55 €. Pendiente confirmar el punto exacto de encuentro y las condiciones en caso de retraso del vuelo.',
+      'Traslado acordado para cinco personas: 55 €.',
     ),
 
     activity(
@@ -322,7 +298,7 @@ export const day09: TripDay = {
       '30 min estimados',
       'confirmado',
       1,
-      'Revisar documentación, depósito, cobertura internacional, neumáticos de invierno y procedimiento de devolución. Fotografiar el vehículo antes de salir. Confirmar requisitos medioambientales para circular por Francia.',
+      'Revisar cobertura internacional, depósito, neumáticos de invierno y requisitos ambientales. Fotografiar el coche.',
     ),
 
     activity(
@@ -332,7 +308,7 @@ export const day09: TripDay = {
       '1 h 15 min estimados',
       'previsto',
       1,
-      'Priorizar las vías principales y seguir la navegación según tráfico y condiciones meteorológicas. Evitar paradas innecesarias porque queremos llegar a los villancicos.',
+      'Priorizar vías principales.',
     ),
 
     activity(
@@ -342,7 +318,7 @@ export const day09: TripDay = {
       '15–30 min',
       'previsto',
       1,
-      'Recoger las llaves, acceder al aparcamiento siguiendo las instrucciones del anfitrión, guardar el equipaje y preparar ropa de abrigo. Si el vehículo no cabe, consultar las alternativas de aparcamiento indicadas por el anfitrión.',
+      'Recoger llaves, aparcar según instrucciones del anfitrión y dejar equipaje.',
     ),
 
     activity(
@@ -352,7 +328,7 @@ export const day09: TripDay = {
       '15–25 min estimados',
       'previsto',
       1,
-      'Dejamos el coche aparcado y realizamos toda la visita caminando. Llevar guantes, móvil cargado y calzado adecuado.',
+      'Realizar toda la visita a pie.',
     ),
 
     activity(
@@ -362,7 +338,7 @@ export const day09: TripDay = {
       '30 min',
       'previsto',
       2,
-      'Primer contacto con las fachadas decoradas y los puestos próximos al canal. Podemos tomar un chocolate caliente para llevar, pero evitaremos cualquier parada que comprometa la llegada al espectáculo.',
+      'Puestos y fachadas próximas al canal.',
     ),
 
     activity(
@@ -372,7 +348,7 @@ export const day09: TripDay = {
       '30 min',
       'previsto',
       1,
-      'Buscar una buena posición junto al recorrido de las barcas. Si el puente está saturado, desplazarnos a otro punto seguro de la orilla.',
+      'Buscar una posición segura para ver las barcas.',
     ),
 
     activity(
@@ -382,7 +358,7 @@ export const day09: TripDay = {
       'Hasta 1 h prevista',
       'previsto',
       1,
-      'Nuestra experiencia imprescindible del día. Actividad gratuita y exterior. Horario según la planificación recopilada, sujeto al programa definitivo y a la meteorología. Información municipal: https://colmar.fr/actualites/noel-pratique',
+      'Llegar con 30 min de antelación. Consultar https://colmar.fr/actualites/noel-pratique',
     ),
 
     activity(
@@ -392,37 +368,37 @@ export const day09: TripDay = {
       '55 min',
       'previsto',
       1,
-      'Priorizar los mercados próximos al canal y al Koïfhus. Comprar bredele, probar alguna bebida caliente y disfrutar de los puestos antes del cierre general previsto a las 19:00.',
+      'Priorizar puestos cercanos antes del cierre previsto a las 19:00.',
     ),
 
     activity(
-      '19:00–20:00',
+      '19:00–21:00',
       'Paseo por Colmar iluminada',
       'Koïfhus, Rue des Marchands, Maison Pfister y Saint-Martin',
-      '1 h',
+      '2 h',
       'previsto',
       2,
-      'Paseo arquitectónico y fotografías nocturnas. Maison Adolph queda de paso. Maison des Têtes es opcional. Si estamos cansados, podemos adelantar la cena.',
+      'Recorrer los monumentos principales; los secundarios son opcionales.',
     ),
 
     activity(
-      '20:00–21:30',
+      '21:00–22:30',
       'Primera cena alsaciana',
       'Colmar',
       '1 h 30 min',
       'pendiente',
       2,
-      'Primera opción propuesta: Flamm’Anna, por su ubicación y sus tartes flambées. Alternativas: Schwendi Bier und Wistub, Wistub Brenner o el mercado gourmet si sigue abierto. Consultar precios, cartas y ubicaciones en /gastronomia/. No hay restaurante reservado.',
+      'Flamm’Anna, Schwendi o Wistub Brenner. Consultar /gastronomia/. Sin reserva.',
     ),
 
     activity(
-      '21:30',
+      '22:30',
       'Regreso al apartamento',
       'Colmar',
       '15–25 min estimados',
       'previsto',
       1,
-      'Regresar caminando, descansar y preparar la jornada del jueves. Dejar móviles cargando y comprobar la previsión meteorológica.',
+      'Preparar la jornada siguiente.',
     ),
 
     activity(
@@ -432,7 +408,7 @@ export const day09: TripDay = {
       'Según disponibilidad',
       'opcional',
       3,
-      'L’Artémise y las chocolaterías seleccionadas en nuestra página gastronómica son buenas opciones. Si no encontramos tiempo esta tarde, trasladar la experiencia a la cena o al regreso a Colmar del jueves.',
+      'L’Artémise u otras chocolaterías de la guía; trasladar al jueves si falta tiempo.',
     ),
   ],
 };

@@ -37,10 +37,10 @@ export const day12: TripDay = {
     'Juglares, artesanos y castillos medievales en Alsacia; casas de cuento y un calendario gigante en la Selva Negra.',
 
   drive:
-    'Sélestat → Ribeauvillé → Gengenbach → Hügelsheim. Ribeauvillé–Gengenbach: aproximadamente 95–110 km. Gengenbach–Hügelsheim: aproximadamente 60–65 km. Tiempos sujetos al tráfico y la meteorología.',
+    'Bischoffsheim → Bergheim/Ribeauvillé → Gengenbach → Baden-Baden → Hügelsheim o Rastatt. Tiempos de conducción estimados y sujetos al tráfico, meteorología y horarios navideños.',
 
   accommodation:
-    'Hotel Schwan, Hügelsheim. Reserva realizada para cinco personas, con cobro previsto el 9 de diciembre. Mantener esta reserva mientras no se confirme una alternativa mejor próxima al aeropuerto.',
+    'Nuestra última noche en Alemania: Plan A reservado, Hotel Schwan en Hügelsheim (209 € para cinco, cobro previsto el 9 de diciembre). Plan B en estudio: prolongar la noche en Baden-Baden y descansar en McDonald’s Rastatt – McCafé; no es una alternativa confirmada ni garantiza descanso suficiente.',
 
   parkingIds: [
     'ribeauville-cordon-schmidt',
@@ -55,7 +55,7 @@ export const day12: TripDay = {
     'Con lluvia moderada, mantener el mercado medieval de Ribeauvillé utilizando ropa impermeable y alternar las visitas exteriores con comercios, iglesias y establecimientos gastronómicos. En Gengenbach, reducir el recorrido cultural y buscar refugio en una cafetería antes de la apertura del calendario. Con nieve, hielo o niebla, priorizar las carreteras principales y aumentar el margen de conducción. Evitar caminos secundarios entre viñedos y carreteras de montaña innecesarias. La llegada a Gengenbach antes de las 17:30 es prioritaria, siempre que las condiciones de circulación sean seguras.',
 
   trimPlan:
-    'Si acumulamos retraso, concentrar la visita de Ribeauvillé en Grand’Rue, el mercado medieval y la Tour des Bouchers. No subir a los castillos ni realizar visitas interiores prolongadas. En Gengenbach, conservar Marktplatz, Rathaus, mercado navideño y apertura del calendario a las 18:00. Podemos prescindir de las torres secundarias y de la visita interior de la abadía. Si estamos cansados, realizar una cena informal en el mercado y salir antes hacia Hügelsheim. Mañana debemos madrugar mucho para devolver el coche y tomar el vuelo.',
+    'Si acumulamos retraso, concentrar Ribeauvillé en Grand’Rue, el mercado medieval y la Tour des Bouchers. En Gengenbach, conservar Marktplatz, Rathaus y la apertura del calendario a las 18:00. Baden-Baden y la cena de despedida dependen del horario oficial del mercado; si no hay margen, ejecutar el Plan A hacia Hotel Schwan.',
 
   towns: [
 
@@ -539,7 +539,7 @@ export const day12: TripDay = {
     activity(
       '07:45–08:30',
       'Desayuno y preparación del equipaje',
-      'Alojamiento de Sélestat',
+      'Chez Fanny et Sébastien · Bischoffsheim',
       '45 min',
       'previsto',
       1,
@@ -549,7 +549,7 @@ export const day12: TripDay = {
     activity(
       '08:30',
       'Salida hacia Ribeauvillé',
-      'Sélestat → Ribeauvillé',
+      'Bischoffsheim → Ribeauvillé',
       '25–35 min estimados',
       'previsto',
       1,

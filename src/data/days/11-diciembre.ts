@@ -37,14 +37,15 @@ export const day11: TripDay = {
     'Artesanía entre casas medievales por la mañana y la magia de Estrasburgo iluminada al caer la noche.',
 
   drive:
-    'Colmar → Kaysersberg → P+R Baggersee → Estrasburgo → Sélestat. Priorizar las carreteras principales y la autopista A35.',
+    'Colmar → Kaysersberg → P+R Baggersee → Estrasburgo → Bischoffsheim. Priorizar carreteras principales y la A35; el último tramo es estimado.',
 
   accommodation:
-    'Apartamento de Michel en Sélestat. Pendiente de aceptación. Confirmar aparcamiento, instrucciones de acceso y posibilidad de llegada entre las 21:30 y las 22:00.',
+    'Alsacia vista desde arriba · Chez Fanny et Sébastien, Bischoffsheim. Reserva confirmada para cinco, con desayuno casero y aparcamiento gratuito. Entrada desde las 17:00; llegada pendiente de acordar con Fanny.',
 
   parkingIds: [
     'kaysersberg-malgre-nous',
     'strasbourg-baggersee',
+    'bischoffsheim-fanny',
   ],
 
   /* ===================================================
@@ -55,7 +56,7 @@ export const day11: TripDay = {
     'Con lluvia moderada, mantener el recorrido por Kaysersberg y alternar el mercado artesanal con la iglesia de Sainte-Croix, chocolaterías y comercios. En Estrasburgo, priorizar la visita interior de la catedral, las calles comerciales y una pausa en una pastelería tradicional. Con lluvia intensa, reducir el recorrido por Petite France y concentrar los mercados en el entorno de la catedral y Place Kléber. Evitar subir al castillo de Kaysersberg o caminar por zonas resbaladizas si hay hielo.',
 
   trimPlan:
-    'Si acumulamos retraso, conservar el puente fortificado y el mercado artesanal de Kaysersberg. En Estrasburgo, las prioridades son la catedral, Petite France, el mercado histórico de Place Broglie y el Gran Árbol de Place Kléber. Podemos prescindir del castillo de Kaysersberg, las visitas interiores a museos, Barrage Vauban y los mercados secundarios. Si estamos cansados, adelantar la cena o cenar en Sélestat si encontramos un establecimiento abierto.',
+    'Si acumulamos retraso, conservar el puente fortificado y el mercado artesanal de Kaysersberg. En Estrasburgo, las prioridades son la catedral, Petite France, Place Broglie y el Gran Árbol de Place Kléber. Si estamos cansados, adelantar la cena y salir hacia Bischoffsheim a las 20:45 para avisar a Fanny de la llegada estimada.',
 
   towns: [
 
@@ -493,8 +494,16 @@ export const day11: TripDay = {
 
         '16. Cenar en alguno de los establecimientos seleccionados en nuestra guía gastronómica.',
 
-        '17. Regresar en tranvía al P+R Baggersee, recoger el coche y salir hacia Sélestat.',
+        '17. Regresar en tranvía al P+R Baggersee, recoger el coche y salir hacia Bischoffsheim.',
       ],
+    },
+    {
+      name: 'Bischoffsheim',
+      country: 'Francia',
+      description: 'Una noche con una familia alsaciana. Disfrutaremos de su hospitalidad y comenzaremos nuestra última jornada navideña con un desayuno casero y vistas a la llanura de Alsacia.',
+      highlights: ['RESERVADO · Chez Fanny et Sébastien · 194 € para cinco · valoración 4,84/5.', 'DESAYUNO · Casero incluido para los cinco; hora pendiente de acordar.', 'COMODIDAD · Habitación familiar con altillo, baño privado, balcón y aparcamiento gratuito.', 'RECORDATORIO · Llevar unos dulces navideños de Sevilla como detalle para los anfitriones.'],
+      monuments: [],
+      walk: ['Confirmar con Fanny la hora de llegada y las instrucciones privadas de acceso.', 'Disfrutar de la estancia y descansar antes de la salida orientativa del sábado a las 08:45.'],
     },
   ],
 
@@ -677,37 +686,37 @@ export const day11: TripDay = {
       '30 min estimados',
       'previsto',
       1,
-      'Consultar la parada operativa más próxima al restaurante. Comprobar horarios y posibles modificaciones del servicio de tranvía. Recoger el vehículo y preparar la navegación hacia Sélestat.',
+      'Consultar la parada operativa más próxima al restaurante. Comprobar horarios y posibles modificaciones del servicio de tranvía. Recoger el vehículo y preparar la navegación hacia Bischoffsheim.',
     ),
 
     activity(
       '20:45–21:30',
-      'Traslado hacia Sélestat',
-      'Estrasburgo → Sélestat',
-      '45–60 min estimados',
+      'Traslado hacia Bischoffsheim',
+      'Estrasburgo → Bischoffsheim',
+      '30–45 min estimados',
       'previsto',
       1,
-      'Utilizar la A35 y las carreteras principales. Evitar rutas secundarias nocturnas. Avisar al anfitrión si acumulamos retraso.',
+      'Utilizar la A35 y las carreteras principales. Evitar rutas secundarias nocturnas. Confirmar con Fanny la hora de llegada y las instrucciones antes de salir del P+R.',
     ),
 
     activity(
       '21:30–22:00',
       'Llegada al alojamiento',
-      'Sélestat',
+      'Bischoffsheim · Chez Fanny et Sébastien',
       'Horario orientativo',
       'pendiente',
       1,
-      'Apartamento pendiente de aceptación. Confirmar previamente la posibilidad de llegada nocturna, aparcamiento, calefacción e instrucciones de acceso.',
+      'Llegada estimada; confirmar con Fanny la hora concreta y las instrucciones de acceso. Aparcamiento gratuito en la propiedad.',
     ),
 
     activity(
       '22:00',
       'Descanso y preparación del día siguiente',
-      'Alojamiento de Sélestat',
+      'Chez Fanny et Sébastien · Bischoffsheim',
       '—',
       'previsto',
       1,
-      'Preparar el equipaje y comprobar la previsión meteorológica. Mañana visitaremos el mercado medieval de Ribeauvillé y el calendario de Adviento de Gengenbach.',
+      'Una noche con una familia alsaciana: descansar en un entorno tranquilo y dejar preparado el sábado. Recordatorio opcional: llevar dulces navideños de Sevilla como detalle para los anfitriones.',
     ),
 
     activity(
@@ -717,7 +726,7 @@ export const day11: TripDay = {
       'Según programa',
       'opcional',
       3,
-      'Solo incorporar esta actividad si existe un concierto oficialmente confirmado y compatible con nuestra visita. No retrasar la llegada a Sélestat ni renunciar al Gran Árbol por una actividad no confirmada.',
+      'Solo incorporar esta actividad si existe un concierto oficialmente confirmado y compatible con nuestra visita. No retrasar la llegada a Bischoffsheim ni renunciar al Gran Árbol por una actividad no confirmada.',
     ),
   ],
 };
